@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>My Surprise</title>
+  <style>
+    body {
+      background: pink;
+      font-family: Arial, sans-serif;
+      text-align: center;
+      padding: 50px;
+    }
+    h1 {
+      color: white;
+      text-shadow: 2px 2px 5px #000;
+    }
+    .question {
+      display: none;
+      font-size: 22px;
+      color: #fff;
+      margin-top: 40px;
+      text-shadow: 1px 1px 3px #000;
+    }
+    .options {
+      margin-top: 15px;
+    }
+    button {
+      background: white;
+      border: none;
+      padding: 10px 20px;
+      margin: 5px;
+      border-radius: 10px;
+      font-size: 18px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    button:hover {
+      background: #ffb6c1;
+    }
+    .emoji {
+      font-size: 30px;
+      display: none;
+      margin-top: 10px;
+    }
+    .blink {
+      animation: blinkAnim 1s infinite;
+    }
+    @keyframes blinkAnim {
+      0% { opacity: 1; }
+      50% { opacity: 0; }
+      100% { opacity: 1; }
+    }
+
+    .teddy {
+      display: none;
+      width: 200px;
+      margin: 30px auto;
+      animation: kissAnim 3s forwards;
+    }
+    @keyframes kissAnim {
+      0% { transform: scale(0.5) translateY(100px); opacity: 0; }
+      50% { transform: scale(1.1) translateY(0); opacity: 1; }
+      100% { transform: scale(1) translateY(-20px); opacity: 1; }
+    }
+
+    .love-animation {
+      font-size: 40px;
+      font-weight: bold;
+      color: red;
+      text-shadow: 0 0 10px white, 0 0 20px pink;
+      animation: loveAnim 2s ease-in-out forwards;
+      margin-top: 20px;
+    }
+    @keyframes loveAnim {
+      0% { transform: scale(0.5); opacity: 0; }
+      50% { transform: scale(1.5); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    .heart {
+      font-size: 50px;
+      display: inline-block;
+      animation: heartBounce 1s infinite;
+      margin: 10px;
+    }
+    @keyframes heartBounce {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.3); }
+    }
+  </style>
+</head>
+<body>
+  <h1>💖 Welcome to Your Surprise 💖</h1>
+
+  <!-- Romantic Background Music -->
+  <audio id="bg-music" autoplay loop>
+    <source src="https://cdn.pixabay.com/audio/2024/02/07/audio_5523dbb23a.mp3" type="audio/mpeg">
+    Your browser does not support the audio element.
+  </audio>
+
+  <div class="question" id="q1">
+    Do you want surprise?
+    <div class="options">
+      <button onclick="nextQuestion('q1','yes')">Yes</button>
+      <button onclick="nextQuestion('q1','no')">No</button>
+    </div>
+    <div class="emoji" id="q1-emoji"></div>
+  </div>
+
+  <div class="question" id="q2">
+    What will be the surprise?
+    <div class="options">
+      <button onclick="nextQuestion('q2','yes')">Yes</button>
+      <button onclick="nextQuestion('q2','no')">No</button>
+    </div>
+    <div class="emoji" id="q2-emoji"></div>
+  </div>
+
+  <div class="question" id="q3">
+    Would you like to go on a world tour with me?
+    <div class="options">
+      <button onclick="nextQuestion('q3','yes')">Yes</button>
+      <button onclick="nextQuestion('q3','no')">No</button>
+    </div>
+    <div class="emoji" id="q3-emoji"></div>
+  </div>
+
+  <div class="question" id="q4">
+    Do you want to spend your whole life with me?
+    <div class="options">
+      <button onclick="nextQuestion('q4','yes')">Yes</button>
+      <button onclick="nextQuestion('q4','no')">No</button>
+    </div>
+    <div class="emoji" id="q4-emoji"></div>
+  </div>
+
+  <div class="question" id="q5">
+    ❤️ I Love You ❤️
+    <div class="options">
+      <button onclick="loveYes()">Yes</button>
+      <button onclick="nextQuestion('q5','no')">No</button>
+    </div>
+    <div class="emoji" id="q5-emoji"></div>
+  </div>
+
+  <div id="love-animation-box"></div>
+  <img src="https://media.tenor.com/Rz8w9FqV0w0AAAAi/teddy-kiss.gif" class="teddy" id="teddy">
+
+  <script>
+    const questions = ["q1","q2","q3","q4","q5"];
+    let current = 0;
+
+    document.getElementById(questions[current]).style.display = "block";
+
+    function nextQuestion(qid, ans){
+      let emojiBox = document.getElementById(qid+"-emoji");
+      emojiBox.style.display = "block";
+      emojiBox.innerHTML = (ans === "yes") ? "❤️" : "💔";
+      emojiBox.classList.add("blink");
+
+      setTimeout(()=>{
+        document.getElementById(qid).style.display = "none";
+        current++;
+        if(current < questions.length){
+          document.getElementById(questions[current]).style.display = "block";
+        }
+      },1200);
+    }
+
+    function loveYes(){
+      let emojiBox = document.getElementById("q5-emoji");
+      emojiBox.style.display = "block";
+      emojiBox.innerHTML = "❤️";
+      emojiBox.classList.add("blink");
+
+      setTimeout(()=>{
+        document.getElementById("q5").style.display = "none";
+        document.getElementById("love-animation-box").innerHTML = `
+          <div class="love-animation">💖 I Love You 💖</div>
+          <div>
+            <span class="heart">❤️</span>
+            <span class="heart">❤️</span>
+            <span class="heart">❤️</span>
+          </div>
+        `;
+        setTimeout(()=>{
+          document.getElementById("teddy").style.display = "block";
+        },2000);
+      },1200);
+    }
+
+    // Browser restriction fix: play after first interaction if needed
+    document.body.addEventListener("click", () => {
+      const music = document.getElementById("bg-music");
+      music.play().catch(()=>{});
+    }, {once:true});
+  </script>
+</body>
+</html>
